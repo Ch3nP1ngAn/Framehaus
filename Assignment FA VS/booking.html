@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framehaus | Booking Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">◈ Frame<span>haus</span></a>
+
+            <nav class="nav-links">
+                <a href="index.html">Homepage</a>
+                <a href="services.html">Our Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="about.html">About Us</a>
+            </nav>
+
+            <a href="services.html#booking" class="btn">Book Your Slot</a>
+
+        </div>
+    </header>
+
+
+    <!-- 页面标题 -->
+    <section class="page-heading">
+        <div class="container">
+
+            <h1>Complete Your Booking</h1>
+
+            <p>
+                Please review your booking and provide
+                your personal information.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- Booking 内容 -->
+    <section class="section">
+        <div class="container booking-layout">
+
+            <!-- Booking Summary -->
+            <div class="booking-info">
+
+                <h2>Booking Summary</h2>
+
+                <p><strong>Service:</strong> <span id="summary-service">Not selected</span></p>
+
+                <p><strong>Date:</strong> <span id="summary-date">Not selected</span></p>
+
+                <p><strong>Time:</strong> <span id="summary-time">Not selected</span></p>
+
+                <hr style="border:0; border-top:1px solid #e5cbbd; margin:20px 0;">
+
+                <h3>Before Your Appointment</h3>
+
+                <p>
+                    Please arrive on time and contact us if
+                    you need to make any changes to your booking.
+                </p>
+
+                <a href="services.html#booking" class="btn btn-white">
+                    Change Booking
+                </a>
+
+            </div>
+
+
+            <!-- Personal Information -->
+            <div class="form-box">
+
+                <h2>Your Information</h2>
+
+                <form action="#" method="post">
+
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Event Location</label>
+                        <input type="text" id="location" name="location" placeholder="Enter event location" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" name="notes" placeholder="Tell us more about your requirements"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Confirm Booking</button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-grid">
+
+            <div>
+                <h3>Framehaus</h3>
+                <p><a href="index.html">Homepage</a></p>
+                <p><a href="services.html">Our Services</a></p>
+                <p><a href="portfolio.html">Portfolio</a></p>
+            </div>
+
+            <div>
+                <h3>Stay Connected</h3>
+                <p>Subscribe to receive our latest news and promotions.</p>
+                <form>
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn btn-white" type="submit">Subscribe</button>
+                </form>
+            </div>
+
+            <div>
+                <h3>Contact Information</h3>
+                <p>Email: hello@framehaus.com</p>
+                <p>Phone: +60 12-345 6789</p>
+                <p>Monday - Friday, 9 AM - 6 PM</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- 使用 JavaScript 读取上一页传来的预约资料 -->
+    <script>
+        // 获取网址中的预约资料
+        const params = new URLSearchParams(window.location.search);
+
+        // 把预约资料显示在 Booking Summary
+        document.getElementById("summary-service").textContent =
+            params.get("service") || "Not selected";
+
+        document.getElementById("summary-date").textContent =
+            params.get("date") || "Not selected";
+
+        document.getElementById("summary-time").textContent =
+            params.get("time") || "Not selected";
+    </script>
+
+</body>
+</html>

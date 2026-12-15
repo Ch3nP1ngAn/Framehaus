@@ -1,0 +1,1336 @@
+
+/* ==================================================
+   FRAMEHAUS WEBSITE
+   文件：css/style.css
+   功能：控制全部网页的颜色、字体、排版和响应式设计
+   ================================================== */
+
+
+/* ---------- 1. 全局颜色与字体 ---------- */
+
+:root {
+    --pink: #f8e5dc;
+    --light-pink: #fff7f3;
+    --brown: #bd927e;
+    --dark-brown: #936b59;
+    --text: #332923;
+    --white: #ffffff;
+    --grey: #806f66;
+
+    --heading-font: 'Itim', cursive;
+    --body-font: 'Inter', sans-serif;
+}
+
+
+/* ---------- 2. 全局基础设置 ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--pink);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* ---------- 3. 导航栏 ---------- */
+
+header {
+    background-color: var(--white);
+    padding: 13px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--dark-brown);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--dark-brown);
+    font-weight: bold;
+}
+
+
+/* ---------- 4. 按钮 ---------- */
+
+.btn {
+    display: inline-block;
+    background-color: var(--dark-brown);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #765342;
+    transform: translateY(-2px);
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--dark-brown);
+    border: 1px solid #e8cfc2;
+}
+
+
+/* ---------- 5. 通用标题 ---------- */
+
+.page-heading {
+    padding: 100px 0;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+}
+
+.page-heading h1 {
+    font-size: 64px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.page-heading p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.section {
+    padding: 35px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: var(--grey);
+    font-size: 12px;
+}
+
+
+/* ---------- 6. 首页 Hero ---------- */
+
+.hero {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
+        url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+    padding: 65px 0;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+
+/* ---------- 7. 服务卡片 ---------- */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    position: relative;
+    background-color: var(--light-pink);
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* 鼠标悬停卡片 */
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(80, 45, 30, 0.18);
+}
+
+/* 服务图片 */
+
+.service-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* 鼠标悬停图片放大 */
+
+.service-card:hover img {
+    transform: scale(1.08);
+}
+
+/* 卡片文字 */
+
+.service-card-content {
+    padding: 16px;
+    transition: background-color 0.4s ease;
+}
+
+.service-card:hover .service-card-content {
+    background-color: #fff0e8;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: var(--grey);
+}
+
+
+/* ---------- 8. Portfolio 图片 ---------- */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.portfolio-grid .service-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Portfolio 卡片悬停 */
+
+.portfolio-grid .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(80, 45, 30, 0.18);
+}
+
+/* Portfolio 图片 */
+
+.portfolio-grid .service-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.portfolio-grid .service-card:hover img {
+    transform: scale(1.08);
+}
+
+
+/* ---------- 9. Homepage Portfolio 自动滚动 ---------- */
+
+.portfolio-marquee {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.portfolio-track {
+    display: flex;
+    width: max-content;
+    gap: 15px;
+
+    animation: portfolio-scroll 50s linear infinite;
+}
+
+.portfolio-track img {
+    width: 230px;
+    height: 180px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 9px;
+
+    transition: transform 0.4s ease;
+}
+
+/* 鼠标悬停暂停滚动 */
+
+.portfolio-marquee:hover .portfolio-track {
+    animation-play-state: paused;
+}
+
+/* 鼠标悬停图片放大 */
+
+.portfolio-track img:hover {
+    transform: scale(1.05);
+}
+
+/* 无限向左滚动 */
+
+@keyframes portfolio-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ---------- 10. 首页特色横条 ---------- */
+
+.feature-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+.feature-item {
+    background-color: var(--brown);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+
+/* ---------- 11. 关于我们 ---------- */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.about-content img {
+    height: 270px;
+    border-radius: 12px;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.mission-box {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+}
+
+.mission-box p {
+    font-size: 12px;
+    color: var(--grey);
+}
+
+
+/* ---------- 12. 表格与输入框 ---------- */
+
+.form-box {
+    background-color: var(--light-pink);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e5cbbd;
+    border-radius: 7px;
+    background-color: white;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--dark-brown);
+}
+
+.form-group textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+
+/* ---------- 13. 预约页面 ---------- */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.booking-info {
+    background-color: var(--light-pink);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.booking-info p {
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+
+/* ---------- 14. Contact 页面 ---------- */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+}
+
+.contact-info {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.contact-info p {
+    margin-bottom: 20px;
+    font-size: 12px;
+}
+
+
+/* ---------- 15. Footer 页脚 ---------- */
+
+footer {
+    background-color: var(--brown);
+    color: var(--white);
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 30px;
+}
+
+footer h3 {
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+footer p,
+footer a {
+    font-size: 11px;
+    color: #fff5ef;
+    line-height: 3;
+}
+
+.footer-section {
+    margin-bottom: 35px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Footer Email Input */
+
+footer input[type="email"] {
+    width: 290px;
+    max-width: 100%;
+    height: 38px;
+    padding: 8px 12px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+footer input {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 20px;
+    margin: 8px 0;
+}
+
+
+/* ---------- 16. Booking 日期选择 ---------- */
+
+.calendar {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.calendar-grid span {
+    padding: 7px 2px;
+    font-size: 11px;
+    border-radius: 5px;
+}
+
+.calendar-grid .selected {
+    background-color: var(--dark-brown);
+    color: white;
+}
+
+.calendar-grid .day-name {
+    font-weight: bold;
+    color: var(--dark-brown);
+}
+
+
+/* ---------- 17. FAQ Accordion ---------- */
+
+.faq-section {
+    padding: 60px 20px;
+    background-color: var(--light-pink);
+}
+
+.faq-section h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.faq-description {
+    text-align: center;
+    margin-bottom: 35px;
+    color: var(--grey);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background-color: var(--white);
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ead8ce;
+}
+
+/* 问题部分 */
+
+.faq-item summary {
+    padding: 20px;
+    padding-right: 55px;
+    cursor: pointer;
+    font-family: var(--body-font);
+    font-weight: 600;
+    list-style: none;
+    position: relative;
+
+    background-color: var(--white);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* 隐藏默认箭头 */
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 自定义箭头 */
+
+.faq-item summary::after {
+    content: "⌄";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-65%);
+    font-size: 24px;
+    color: var(--dark-brown);
+    transition: transform 0.3s ease;
+}
+
+/* 鼠标悬停 */
+
+.faq-item summary:hover {
+    background-color: #f3ded2;
+    color: var(--dark-brown);
+}
+
+/* 展开状态 */
+
+.faq-item[open] summary {
+    background-color: #e8c9b9;
+    color: var(--dark-brown);
+}
+
+.faq-item[open] summary::after {
+    transform: translateY(-35%) rotate(180deg);
+}
+
+/* 答案部分 */
+
+.faq-answer {
+    padding: 20px;
+    background-color: #fffaf7;
+    color: var(--grey);
+    line-height: 1.7;
+    animation: faq-open 0.3s ease;
+}
+
+/* 展开动画 */
+
+@keyframes faq-open {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- 18. Our Services 背景 ---------- */
+
+.service-section {
+    background-color: #ffffff;
+    padding: 50px 0;
+}
+
+.service-section .about-content {
+    background-color: #BB8E7C;
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 45px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.service-section .service-card-content {
+    padding: 25px;
+    color: #FFFFFF;
+}
+
+.service-section .service-card-content h2 {
+    color: #FFFFFF;
+}
+
+.service-section .service-card-content p {
+    color: #FFFFFF;
+}
+
+
+/* ---------- 19. Our Services 左右滚动动画 ---------- */
+
+/* 初始隐藏 */
+
+.service-section .reveal {
+    opacity: 0;
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+/* 从左边进入 */
+
+.service-section .from-left {
+    transform: translateX(-80px);
+}
+
+/* 从右边进入 */
+
+.service-section .from-right {
+    transform: translateX(80px);
+}
+
+/* 滚动显示 */
+
+.service-section .reveal.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 减少动态效果 */
+
+@media (prefers-reduced-motion: reduce) {
+    .service-section .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* ---------- 20. BOOK YOUR SLOT 预约区域 ---------- */
+
+.booking-section {
+    background-color: #F8E2D9;
+    padding: 55px 0;
+}
+
+/* 预约标题 */
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-subtitle {
+    color: #916C5D;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.booking-heading h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.booking-heading p:last-child {
+    font-size: 12px;
+}
+
+/* 预约整体背景卡片 */
+
+.booking-panel {
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+
+    background-color: #FFF5F0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(80, 45, 30, 0.06);
+}
+
+/* 左边服务和日历 */
+
+.booking-left label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* 服务选择框 */
+
+.booking-left select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+
+    border: 1px solid #D7B5A6;
+    border-radius: 5px;
+    background-color: white;
+
+    font-size: 12px;
+}
+
+/* 日历标题 */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-header h3 {
+    font-size: 16px;
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 700;
+}
+
+.calendar-header button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: #BD9381;
+    color: white;
+    cursor: pointer;
+}
+
+/* 星期排列 */
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 5px;
+}
+
+.calendar-weekdays span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #916C5D;
+    padding-bottom: 8px;
+}
+
+/* 日期按钮 */
+
+.calendar-days button {
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    font-size: 11px;
+    cursor: pointer;
+    color: #302522;
+    transition: 0.2s;
+}
+
+/* 鼠标经过日期 */
+
+.calendar-days button:hover:not(:disabled) {
+    background-color: #E9C9BB;
+}
+
+/* 被选中的日期 */
+
+.calendar-days button.active {
+    background-color: #BD9381;
+    color: white;
+}
+
+/* 过去的日期 */
+
+.calendar-days button:disabled {
+    color: #C9BDB7;
+    cursor: not-allowed;
+}
+
+/* 右边时间选择 */
+
+.booking-right h3 {
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.booking-right > p {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 18px;
+}
+
+/* 时间按钮排列 */
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+/* 时间按钮 */
+
+.time-btn {
+    background-color: white;
+    border: 1px solid #D7B5A6;
+    border-radius: 5px;
+    padding: 9px 5px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 鼠标经过时间 */
+
+.time-btn:hover {
+    background-color: #E9C9BB;
+}
+
+/* 已选择的时间 */
+
+.time-btn.active {
+    background-color: #BD9381;
+    color: white;
+    border-color: #BD9381;
+}
+
+/* 预约选择摘要 */
+
+.booking-selection {
+    border-top: 1px solid #E5CFC4;
+    margin-top: 22px;
+    padding-top: 12px;
+}
+
+.booking-selection p {
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.booking-selection span {
+    font-weight: 700;
+}
+
+/* Continue Booking 按钮 */
+
+#continueBooking {
+    width: 100%;
+    padding: 11px;
+    margin-top: 12px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #BD9381;
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#continueBooking:hover:not(:disabled) {
+    background-color: #302522;
+}
+
+/* 尚未选择日期和时间 */
+
+#continueBooking:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ---------- 21. FREE TIME PICKER 自由时间选择 ---------- */
+
+.free-time-picker {
+    margin-top: 20px;
+}
+
+.free-time-picker label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.free-time-picker input {
+    width: 100%;
+    padding: 13px;
+
+    background-color: white;
+    border: 1px solid #D7B5A6;
+    border-radius: 6px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+
+    color: #302522;
+    cursor: pointer;
+}
+
+.free-time-picker input:focus {
+    outline: none;
+    border-color: #BD9381;
+    box-shadow: 0 0 0 3px #BD938133;
+}
+
+
+/* ---------- 22. 响应式设计：平板 ---------- */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .service-grid,
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content,
+    .booking-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        padding: 65px 0;
+        min-height: 230px;
+    }
+
+    .page-heading h1 {
+        font-size: 44px;
+    }
+
+    .page-heading p {
+        font-size: 16px;
+    }
+}
+
+
+/* ---------- 23. 手机 Responsive Design ---------- */
+
+@media (max-width: 767px) {
+
+    .booking-section {
+        padding: 40px 15px;
+    }
+
+    .booking-panel {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .booking-heading h2 {
+        font-size: 25px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .service-grid,
+    .portfolio-grid,
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .hero {
+        min-height: 320px;
+    }
+}
+
+
+/* =========================================
+   24. FRAMEHAUS PORTFOLIO ANIMATION
+   Only affects portfolio.html
+========================================= */
+
+.portfolio-page {
+    overflow-x: hidden;
+}
+
+/* Heading Animation */
+
+.portfolio-page .portfolio-title,
+.portfolio-page .portfolio-description {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.portfolio-page .portfolio-title.heading-show,
+.portfolio-page .portfolio-description.heading-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio-page .portfolio-description {
+    transition-delay: 0.15s;
+}
+
+/* Portfolio Grid */
+
+.portfolio-page .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Portfolio Images */
+
+.portfolio-page .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    height: 380px;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(90px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(.22, 1, .36, 1);
+}
+
+.portfolio-page .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    height: 450px;
+    margin-top: 0 !important;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(90px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Scroll Reveal */
+
+.portfolio-page .portfolio-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Image Hover Zoom */
+
+.portfolio-page .portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition:
+        transform 1.2s cubic-bezier(.22, 1, .36, 1),
+        filter 0.8s ease;
+}
+
+.portfolio-page .portfolio-item:hover img {
+    transform: scale(1.10);
+    filter: brightness(0.75);
+}
+
+/* Desktop */
+.portfolio-page .portfolio-item {
+    height: 450px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .portfolio-page .portfolio-item {
+        height: 350px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .portfolio-page .portfolio-item {
+        height: 400px;
+    }
+}
+
+/* Image Overlay */
+
+.portfolio-page .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 25px;
+    color: white;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65),
+        transparent 65%
+    );
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.portfolio-page .portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio-page .portfolio-overlay span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.portfolio-page .portfolio-overlay h3 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Booking Section */
+
+.portfolio-page .portfolio-booking h2 {
+    font-size: 36px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .portfolio-page .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .portfolio-page .portfolio-item {
+        height: 350px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .portfolio-page .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .portfolio-page .portfolio-item {
+        height: 400px;
+        margin-top: 0 !important;
+    }
+
+    .portfolio-page .portfolio-overlay {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .portfolio-page .portfolio-booking h2 {
+        font-size: 28px;
+    }
+}
