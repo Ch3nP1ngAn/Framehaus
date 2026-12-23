@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framehaus | Our Services</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">◈ Frame<span>haus</span></a>
+
+            <nav class="nav-links">
+                <a href="index.html">Homepage</a>
+                <a href="services.html" class="active">Our Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="about.html">About Us</a>
+            </nav>
+
+            <a href="#booking" class="btn">Book Your Slot</a>
+
+        </div>
+    </header>
+
+
+    <!-- 页面标题 -->
+    <section class="page-heading">
+        <div class="container">
+
+            <h1>Our<br>Services</h1>
+
+            <p>
+                Discover our professional photography, videography
+                and event production services.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- 服务 1 -->
+    <section class="section service-section">
+        <div class="container">
+
+            <div class="about-content reveal from-left">
+
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80"
+                    alt="Photography service">
+
+                <div class="service-card-content">
+                    <span class="pill"></span>
+                    <h2>Photography</h2>
+
+                    <p>
+                        We provide professional photography for
+                        portraits, weddings, events and personal
+                        collections.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 服务 2 -->
+    <section class="section service-section">
+        <div class="container">
+
+            <div class="about-content reveal from-right">
+
+                <div class="service-card-content">
+                    <span class="pill"></span>
+                    <h2>Videography</h2>
+
+                    <p>
+                        From event highlights to cinematic videos,
+                        we help turn your memories into stories
+                        that last forever.
+                    </p>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80"
+                    alt="Videography service">
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 服务 3 -->
+    <section class="section service-section">
+        <div class="container">
+
+            <div class="about-content reveal from-left">
+
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80"
+                    alt="Sound and lighting service">
+
+                <div class="service-card-content">
+                    <span class="pill"></span>
+                    <h2>Sound & Light</h2>
+
+                    <p>
+                        We provide sound and lighting support
+                        to create an unforgettable event atmosphere.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- BOOK YOUR SLOT 预约区域 -->
+    <!-- 放在 Our Services 三个服务介绍之后 -->
+    <!-- ====================================== -->
+
+    <section class="booking-section" id="booking">
+
+        <div class="container">
+
+            <!-- 预约标题 -->
+            <div class="booking-heading">
+                <p class="booking-subtitle">LET'S MAKE IT HAPPEN</p>
+                <h2>Book Your Slot</h2>
+                <p>Choose your preferred date and time to book your session.</p>
+            </div>
+
+            <!-- 预约内容 -->
+            <div class="booking-panel">
+
+                <!-- 左边：服务和日期选择 -->
+                <div class="booking-left">
+
+                    <label for="serviceSelect">Select Your Service</label>
+
+                    <select id="serviceSelect">
+                        <option value="Photography">Photography</option>
+                        <option value="Videography">Videography</option>
+                        <option value="Sound & Light">Sound & Light</option>
+                    </select>
+
+                    <!-- 日历标题 -->
+                    <div class="calendar-header">
+
+                        <button type="button" id="prevMonth">‹</button>
+
+                        <h3 id="monthYear"></h3>
+
+                        <button type="button" id="nextMonth">›</button>
+
+                    </div>
+
+                    <!-- 星期 -->
+                    <div class="calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <!-- JavaScript 自动生成日期 -->
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                </div>
+
+
+                <!-- 右边：时间选择 -->
+
+                <!-- 右边：自由选择时间 -->
+                <div class="booking-right">
+
+                    <h3>Available Time</h3>
+
+                    <p>Select your preferred appointment time.</p>
+
+                    <div class="free-time-picker">
+
+                        <label for="bookingTime">Choose Your Time</label>
+
+                        <input type="time" id="bookingTime" name="time" required>
+
+                    </div>
+
+                    <!-- 已选择的日期和时间 -->
+                    <div class="booking-selection">
+
+                        <p>Selected Date:
+                            <span id="selectedDate">Not selected</span>
+                        </p>
+
+                        <p>Selected Time:
+                            <span id="selectedTime">Not selected</span>
+                        </p>
+
+                    </div>
+
+                    <!-- 前往预约详情 -->
+                    <button type="button" id="continueBooking" disabled>
+                        Continue Booking →
+                    </button>
+
+                </div>
+
+
+                <!-- 已选择的日期和时间 -->
+                <div class="booking-selection">
+
+                    <p>Selected Date:
+                        <span id="selectedDate">Not selected</span>
+                    </p>
+
+                    <p>Selected Time:
+                        <span id="selectedTime">Not selected</span>
+                    </p>
+
+                </div>
+
+                <!-- 前往预约详情 -->
+                <button type="button" id="continueBooking" disabled>
+                    Continue Booking →
+                </button>
+
+            </div>
+
+        </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-grid">
+
+            <div>
+                <h3>Framehaus</h3>
+                <p><a href="index.html">Homepage</a></p>
+                <p><a href="services.html">Our Services</a></p>
+                <p><a href="portfolio.html">Portfolio</a></p>
+                <p><a href="about.html">About Us</a></p>
+            </div>
+
+            <div>
+                <h3>Stay Connected</h3>
+                <p>Subscribe to receive our latest news and promotions.</p>
+                <form>
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn btn-white" type="submit">Subscribe</button>
+                </form>
+            </div>
+
+            <div>
+                <h3>Contact Information</h3>
+                <p>Email: hello@framehaus.com</p>
+                <p>Phone: +60 12-345 6789</p>
+                <p>Monday - Friday, 9 AM - 6 PM</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(
+                ".service-section .reveal"
+            );
+
+            const observer = new IntersectionObserver((entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            }, {
+                threshold: 0.2
+            });
+
+            revealElements.forEach((element) => {
+                observer.observe(element);
+            });
+
+        });
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
